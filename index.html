@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOR RUN FUN TOGETHER 2026 - ระบบสร้างเกียรติบัตรออนไลน์</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&family=Prompt:wght@300;400;500;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* ==========================================================================
+           CSS STYLESHEET (style.css)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', 'Kanit', 'Sarabun', sans-serif;
+        }
+
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #8B5CF6;
+            --accent-color: #A855F7;
+            --text-dark: #2f2f2f;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            display: block;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Overlay โปร่งใสบนภาพพื้นหลัง */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.3), rgba(168, 85, 247, 0.3));
+            z-index: -1;
+        }
+
+        /* Container หลัก */
+        .app-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #e0e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.85;
+        }
+
+        /* Main Workspace Section */
+        .main-content {
+            display: table;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 20px 0;
+        }
+
+        .column-left, .column-right {
+            display: table-cell;
+            vertical-align: top;
+            width: 50%;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-control:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: #ffffff;
+            box-shadow: 0 0 15px rgba(108, 99, 255, 0.4);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            box-shadow: 0 4px 15px rgba(0, 180, 219, 0.4);
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Preview Window */
+        .preview-wrapper {
+            position: relative;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* HTML5 Canvas */
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: block;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Loading Spinner */
+        .loader-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .loader-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-section h1 { font-size: 2.3rem; }
+            .hero-section h2 { font-size: 1.5rem; }
+            .main-content { display: block; }
+            .column-left, .column-right { display: block; width: 100%; }
+            .column-left { margin-bottom: 30px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section h1 { font-size: 1.8rem; }
+            .hero-section h2 { font-size: 1.2rem; }
+            .hero-section p { font-size: 0.95rem; }
+            .glass-card { padding: 20px; }
+            .app-container { padding: 20px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="hero-section">
+            <h1>WOR RUN FUN TOGETHER 2026</h1>
+            <h2>ระบบสร้างเกียรติบัตรออนไลน์</h2>
+            <p>กรอกชื่อผู้เข้าร่วมกิจกรรม เพื่อสร้างเกียรติบัตรและดาวน์โหลดได้ทันที</p>
+        </header>
+
+        <main class="main-content">
+            
+            <div class="column-left">
+                <section class="glass-card">
+                    <div class="card-title">ข้อมูลผู้เข้าร่วมกิจกรรม</div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">ชื่อ - นามสกุล</label>
+                        <input type="text" id="fullName" class="input-control" placeholder="ตัวอย่าง: นายสมชาย ใจดี" autocomplete="off">
+                    </div>
+                    
+                    <button id="btnGenerate" class="btn btn-primary">
+                        <i class="fa-solid fa-certificate"></i> สร้างเกียรติบัตร
+                    </button>
+                </section>
+            </div>
+
+            <div class="column-right">
+                <section class="glass-card" style="text-align: center;">
+                    <div class="card-title" style="text-align: left;">ตัวอย่างเกียรติบัตร (Preview)</div>
+                    
+                    <div class="preview-wrapper">
+                        <div id="loader" class="loader-overlay">
+                            <div class="spinner"></div>
+                        </div>
+                        
+                        <canvas id="certificateCanvas"></canvas>
+                    </div>
+
+                    <button id="btnDownload" class="btn btn-success">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> ดาวน์โหลดเกียรติบัตร (PNG)
+                    </button>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // โหลดรูปภาพพื้นหลังและเกียรติบัตรตามที่กำหนด
+            const backgroundImage = "background.png";
+            const certificateImage = "certificate.png";
+
+            // อ้างอิง DOM Elements
+            const canvas = document.getElementById("certificateCanvas");
+            const ctx = canvas.getContext("2d");
+            const inputName = document.getElementById("fullName");
+            const btnGenerate = document.getElementById("btnGenerate");
+            const btnDownload = document.getElementById("btnDownload");
+            const loader = document.getElementById("loader");
+
+            // สร้าง Object รูปภาพสำหรับ Template เกียรติบัตร
+            const imgTemplate = new Image();
+            imgTemplate.src = certificateImage;
+
+            // เมื่อโหลดภาพแม่แบบเสร็จสิ้น ให้วาดเริ่มต้น
+            imgTemplate.onload = function() {
+                // กำหนดขนาด Canvas ตามสัดส่วนจริงของรูปเกียรติบัตรต้นฉบับ
+                canvas.width = imgTemplate.naturalWidth || 1920; 
+                canvas.height = imgTemplate.naturalHeight || 1357;
+                drawCertificate(""); // วาดพื้นหลังเปล่ารอไว้ก่อน
+            };
+
+            // กรณีโหลดรูปภาพแม่แบบไม่สำเร็จ
+            imgTemplate.onerror = function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'ไม่สามารถโหลดไฟล์แม่แบบเกียรติบัตร (certificate.png) ได้ กรุณาตรวจสอบชื่อไฟล์และที่อยู่ไฟล์',
+                    confirmButtonColor: '#6C63FF'
+                });
+            };
+
+            // ฟังก์ชันสำหรับวาดรูปและชื่อลงบน Canvas
+            function drawCertificate(nameText) {
+                // เคลียร์ Canvas เก่า
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // 1. วาดรูปเกียรติบัตร (Template) ลงบน Canvas
+                ctx.drawImage(imgTemplate, 0, 0, canvas.width, canvas.height);
+
+                // หากมีข้อความชื่อ ให้เขียนลงไป
+                if (nameText.trim() !== "") {
+                    // ตั้งค่าคุณสมบัติตัวอักษรเบื้องต้น
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillStyle = "#2f2f2f";
+
+                    // ตั้งค่าเงาอ่อน ๆ (shadowBlur)
+                    ctx.shadowColor = "rgba(0, 0, 0, 0.15)";
+                    ctx.shadowBlur = 6;
+                    ctx.shadowOffsetX = 2;
+                    ctx.shadowOffsetY = 2;
+
+                    // พิกัดกึ่งกลางสำหรับวางชื่อ (X = กึ่งกลางจอภาพ, Y = ปรับให้เหมาะสมตามช่องว่างของเกียรติบัตร)
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2; // จุดศูนย์กลางในแนวตั้ง สามารถบวก/ลบ พิกัดพิกเซลเพิ่มได้ตามตำแหน่งดีไซน์จริง
+
+                    // ฟังก์ชัน Auto Font Resize
+                    let fontSize = 54; // ขนาดตั้งต้น
+                    ctx.font = `700 ${fontSize}px 'Prompt', 'Kanit', 'Sarabun', sans-serif`;
+                    
+                    // พื้นที่ความกว้างสูงสุดที่ชื่อจะแสดงได้ (ป้องกันการล้นขอบเกียรติบัตร)
+                    const maxWidth = canvas.width * 0.7; 
+
+                    // วนลูปปรับขนาดตัวอักษรลดลงทีละ 4px หากความกว้างอักษรยาวเกินพื้นที่กำหนด
+                    while (ctx.measureText(nameText).width > maxWidth && fontSize > 30) {
+                        fontSize -= 4;
+                        ctx.font = `700 ${fontSize}px 'Prompt', 'Kanit', 'Sarabun', sans-serif`;
+                    }
+
+                    // วาดชื่อลงบน Canvas
+                    ctx.fillText(nameText, centerX, centerY);
+                    
+                    // รีเซ็ตค่าเงาเพื่อไม่ให้กระทบการวาดส่วนอื่นในอนาคต
+                    ctx.shadowBlur = 0;
+                    ctx.shadowOffsetX = 0;
+                    ctx.shadowOffsetY = 0;
+                }
+            }
+
+            // 1. Real-time Preview: อัปเดตข้อความบนเกียรติบัตรทันทีเมื่อผู้ใช้พิมพ์ชื่อ
+            inputName.addEventListener("input", function() {
+                drawCertificate(inputName.value);
+            });
+
+            // 2. Button Generate Click พร้อมระบบ Validation และ Loading Animation
+            btnGenerate.addEventListener("click", function() {
+                const userName = inputName.value.trim();
+
+                // Validation ตรวจสอบการกรอกชื่อ
+                if (userName === "") {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'กรุณากรอกชื่อ-นามสกุล',
+                        text: 'ระบบต้องการชื่อของคุณเพื่อนำไปออกเกียรติบัตร',
+                        confirmButtonColor: '#6C63FF'
+                    });
+                    return;
+                }
+
+                // แสดง Loading Spinner
+                loader.classList.add("active");
+
+                // จำลองกระบวนการประมวลผลสร้างเกียรติบัตร (800ms)
+                setTimeout(function() {
+                    drawCertificate(userName);
+                    loader.classList.remove("active");
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'สร้างเกียรติบัตรสำเร็จ!',
+                        text: 'คุณสามารถกดดาวน์โหลดไฟล์ PNG คุณภาพสูงได้ที่ปุ่มด้านล่าง',
+                        confirmButtonColor: '#8B5CF6',
+                        timer: 2000
+                    });
+                }, 800);
+            });
+
+            // 3. Button Download: ส่งออกเป็นไฟล์ PNG คุณภาพสูง
+            btnDownload.addEventListener("click", function() {
+                const userName = inputName.value.trim();
+
+                // ตรวจสอบ Validation ก่อนดาวน์โหลด
+                if (userName === "") {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'กรุณากรอกชื่อ-นามสกุล',
+                        text: 'กรุณากรอกชื่อและสร้างเกียรติบัตรก่อนทำการดาวน์โหลด',
+                        confirmButtonColor: '#6C63FF'
+                    });
+                    return;
+                }
+
+                try {
+                    // ทำการแปลงข้อมูลใน Canvas ออกมาเป็น Data URL รูปภาพชนิด PNG
+                    const imageURL = canvas.toDataURL("image/png", 1.0);
+                    
+                    // สร้าง Element <a> ชั่วคราวเพื่อสั่งเปิดการดาวน์โหลด
+                    const downloadLink = document.createElement("a");
+                    downloadLink.href = imageURL;
+                    downloadLink.download = `Certificate_${userName}.png`;
+                    
+                    // ทำการจำลองการคลิกดาวน์โหลด
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+                } catch (error) {
+                    console.error("Download Error:", error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'เกิดข้อผิดพลาดในการดาวน์โหลด',
+                        text: 'ระบบไม่สามารถส่งออกรูปภาพได้เนื่องจากข้อจำกัดด้านความปลอดภัย (CORS) กรุณารันไฟล์บน Local Server หรือเว็บโฮสติ้ง',
+                        confirmButtonColor: '#6C63FF'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>ฤ
